@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Evolutionen – naturligt urval, arv och livets historia</title>
+  <meta name="description" content="Biologi för åk 7–9: simulera naturligt urval, sortera arv och miljö, följ artbildning, placera livets historia på en tidslinje och granska bevisen för evolutionen.">
+  <meta name="skolappar:version" content="1.0.0">
+  <meta name="skolappar:updated" content="2026-12-04">
+  <meta name="theme-color" content="#2f5d3a">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <!-- Skolappar's snippet: anonymous counts of how the app is used, for its maker. Remove the line to opt out. -->
+  <script src="https://www.skolappar.org/kotten.js" defer></script>
+</head>
+<body>
+  <main id="app" class="app">
+    <!-- Top left is Kotten's (Skolappar's home button): the bar starts to the right of it (style.css, .bar) -->
+    <header class="bar">
+      <button class="back" id="back" type="button" hidden aria-label="Tillbaka till stationerna">‹ Stationer</button>
+      <span class="score" id="score" aria-live="polite">⭐ 0</span>
+      <button class="icon" id="sound" type="button" aria-label="Ljud på" aria-pressed="true">🔊</button>
+    </header>
+
+    <section class="screen" id="home">
+      <h1>Evolutionen</h1>
+      <p class="lead">Varför ser livet ut som det gör? Testa naturligt urval själv, följ hur nya arter uppstår och res 3,5 miljarder år bakåt.</p>
+      <div class="stations">
+        <button class="station" data-go="urval" type="button"><span class="ico" aria-hidden="true"><svg viewBox="0 0 40 40"><rect x="3" y="3" width="34" height="34" rx="8" fill="#3d3631"/><path d="M20 20l-9-7c-2 5 0 10 9 7zM20 20l9-7c2 5 0 10-9 7z" fill="#ece6d6"/><path d="M20 21l-6 7c4 1 6-2 6-7zM20 21l6 7c-4 1-6-2-6-7z" fill="#ece6d6"/></svg></span><b>Urvalet</b><small>var fågeln – vilka fjärilar överlever?</small><span class="klar" id="klar-urval"></span><i id="star-urval"></i></button>
+        <button class="station" data-go="arv" type="button"><span class="ico" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M12 4c0 10 16 12 16 32M28 4c0 10-16 12-16 32" stroke="#2f5d3a" stroke-width="3" fill="none"/><path d="M14 11h12M14 29h12M17 20h6" stroke="#c8641e" stroke-width="3"/></svg></span><b>Arv eller miljö?</b><small>gener, omgivning – eller båda</small><span class="klar" id="klar-arv"></span><i id="star-arv"></i></button>
+        <button class="station" data-go="art" type="button"><span class="ico" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M20 36V22M20 22L9 8M20 22l11-14" stroke="#2f5d3a" stroke-width="3.5" fill="none" stroke-linecap="round"/><circle cx="9" cy="8" r="4" fill="#c8641e"/><circle cx="31" cy="8" r="4" fill="#5b8f68"/></svg></span><b>Nya arter</b><small>så delas en art i två</small><span class="klar" id="klar-art"></span><i id="star-art"></i></button>
+        <button class="station" data-go="tid" type="button"><span class="ico" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M4 26h32" stroke="#2f5d3a" stroke-width="3"/><path d="M8 22v8M18 22v8M30 22v8" stroke="#2f5d3a" stroke-width="2"/><path d="M24 8a5 5 0 0 1 5 5c0 4-5 9-5 9s-5-5-5-9a5 5 0 0 1 5-5z" fill="#c8641e"/></svg></span><b>Tidslinjen</b><small>livets historia på rätt plats</small><span class="klar" id="klar-tid"></span><i id="star-tid"></i></button>
+        <button class="station" data-go="bevis" type="button"><span class="ico" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="17" cy="17" r="10" stroke="#2f5d3a" stroke-width="3.5" fill="#e6efe3"/><path d="M24 24l10 10" stroke="#2f5d3a" stroke-width="4" stroke-linecap="round"/><path d="M12 17c3-4 7-4 10 0" stroke="#c8641e" stroke-width="2.5" fill="none"/></svg></span><b>Bevisen</b><small>fossil, kroppar, DNA – och i dag</small><span class="klar" id="klar-bevis"></span><i id="star-bevis"></i></button>
+        <button class="station" data-go="quiz" type="button"><span class="ico" aria-hidden="true"><svg viewBox="0 0 40 40"><rect x="8" y="5" width="24" height="30" rx="4" fill="#e6efe3"/><path d="M13 15l3 3 6-6M13 26h14" stroke="#2f5d3a" stroke-width="3" fill="none"/></svg></span><b>Slutprovet</b><small>åtta blandade frågor</small><span class="klar" id="klar-quiz"></span><i id="star-quiz"></i></button>
+      </div>
+      <p class="progress" id="klar-sum" aria-live="polite"></p>
+      <button class="ghost" data-go="info" type="button">För läraren: vad appen tränar</button>
+      <p class="fine">Gratis, utan konto och utan reklam. Ingenting om dig lämnar enheten. Åren på tidslinjen är avrundade.</p>
+    </section>
+
+    <!-- Station 1: natural selection – predict, hunt as the bird, run the generations -->
+    <section class="screen" id="urval" hidden>
+      <h2>Urvalet <span class="count" id="urval-count"></span></h2>
+      <div class="play">
+        <p class="task" id="urval-task"></p>
+        <div class="sim">
+          <canvas id="urval-cv" width="1200" height="720" role="img" aria-label="Fjärilar på en trädstam"></canvas>
+          <p class="hud" id="urval-hud" aria-live="polite"></p>
+        </div>
+        <!-- Explore the model first: sliders and a toggle, the result is drawn at once -->
+        <div class="explore" id="urval-explore" hidden>
+          <label class="slider"><span>Barkens färg: <b id="ex-bark-v"></b></span>
+            <input type="range" id="ex-bark" min="0" max="100" step="5" value="85" aria-label="Barkens färg, från ljus till mörk"></label>
+          <label class="slider"><span>Fjärilarnas färg från början: <b id="ex-moth-v"></b></span>
+            <input type="range" id="ex-moth" min="0" max="100" step="5" value="15" aria-label="Fjärilarnas medelfärg från början, från ljus till mörk"></label>
+          <button class="toggle" id="ex-birds" type="button" aria-pressed="true">Fåglar jagar: <b>på</b></button>
+          <div class="chart" id="ex-chart"></div>
+          <p class="tip" id="ex-tip"></p>
+          <button class="primary" id="ex-go" type="button">Jag är redo – starta utmaningen</button>
+        </div>
+        <p class="ask" id="urval-ask">Gissa först: vad händer med fjärilarnas färg på åtta generationer?</p>
+        <div class="choices three" id="urval-pred"></div>
+        <button class="primary" id="urval-run" type="button" hidden>Kör åtta generationer</button>
+        <div class="chart" id="urval-chart" hidden></div>
+        <p class="feedback" id="urval-fb" aria-live="assertive"></p>
+        <button class="primary next" id="urval-next" type="button" hidden>Nästa</button>
+      </div>
+      <div class="result" id="urval-res"></div>
+    </section>
+
+    <!-- Station 2: heredity or environment – drag a card to one of three bins -->
+    <section class="screen" id="arv" hidden>
+      <h2>Arv eller miljö? <span class="count" id="arv-count"></span></h2>
+      <div class="play">
+        <p class="task">Dra egenskapen till rätt låda – eller tryck på lådan. Styrs den av generna, av miljön eller av båda?</p>
+        <div class="sortstage"><div class="dragcard" id="arv-card"></div></div>
+        <div class="bins three">
+          <button class="bin" id="arv-b0" type="button" aria-label="Arv: generna styr"><b>Arv</b><small>generna styr</small></button>
+          <button class="bin" id="arv-b1" type="button" aria-label="Miljö: livet och omgivningen styr"><b>Miljö</b><small>livet styr</small></button>
+          <button class="bin" id="arv-b2" type="button" aria-label="Båda: gener och miljö tillsammans"><b>Båda</b><small>gener + miljö</small></button>
+        </div>
+        <p class="feedback" id="arv-fb" aria-live="assertive"></p>
+        <button class="primary next" id="arv-next" type="button" hidden>Nästa</button>
+      </div>
+      <div class="result" id="arv-res"></div>
+    </section>
+
+    <!-- Station 3: speciation – build the chain in order, and decide "same species?" -->
+    <section class="screen" id="art" hidden>
+      <h2>Nya arter <span class="count" id="art-count"></span></h2>
+      <div class="play">
+        <p class="topic" id="art-topic"></p>
+        <p class="task" id="art-task"></p>
+        <div class="split" id="art-pic" aria-hidden="true"></div>
+        <ol class="slots" id="art-slots"></ol>
+        <div class="steps" id="art-steps"></div>
+        <p class="feedback" id="art-fb" aria-live="assertive"></p>
+        <button class="primary next" id="art-next" type="button" hidden>Nästa</button>
+      </div>
+      <div class="result" id="art-res"></div>
+    </section>
+
+    <!-- Station 4: the timeline – drag the pin to when it happened -->
+    <section class="screen" id="tid" hidden>
+      <h2>Tidslinjen <span class="count" id="tid-count"></span></h2>
+      <div class="play">
+        <p class="task" id="tid-task"></p>
+        <div class="timeline" id="tid-line"></div>
+        <p class="readout" id="tid-read" aria-live="polite"></p>
+        <div class="row"><button class="primary" id="tid-check" type="button">Här!</button>
+          <button class="secondary" id="tid-hint" type="button">Ledtråd</button></div>
+        <p class="feedback" id="tid-fb" aria-live="assertive"></p>
+        <button class="primary next" id="tid-next" type="button" hidden>Nästa</button>
+      </div>
+      <div class="result" id="tid-res"></div>
+    </section>
+
+    <!-- Station 5: evidence – sort into four kinds -->
+    <section class="screen" id="bevis" hidden>
+      <h2>Bevisen <span class="count" id="bevis-count"></span></h2>
+      <div class="play">
+        <p class="task">Vilken sorts bevis för evolutionen är det? Dra kortet till rätt låda – eller tryck på lådan.</p>
+        <div class="sortstage"><div class="dragcard" id="bevis-card"></div></div>
+        <div class="bins four">
+          <button class="bin" id="bevis-b0" type="button" aria-label="Fossil: spår i berget"><b>Fossil</b><small>spår i berget</small></button>
+          <button class="bin" id="bevis-b1" type="button" aria-label="Kroppen: jämför byggnaden"><b>Kroppen</b><small>jämför byggnaden</small></button>
+          <button class="bin" id="bevis-b2" type="button" aria-label="DNA: jämför generna"><b>DNA</b><small>jämför generna</small></button>
+          <button class="bin" id="bevis-b3" type="button" aria-label="Ses i dag: händer nu"><b>Ses i dag</b><small>händer nu</small></button>
+        </div>
+        <p class="feedback" id="bevis-fb" aria-live="assertive"></p>
+        <button class="primary next" id="bevis-next" type="button" hidden>Nästa</button>
+      </div>
+      <div class="result" id="bevis-res"></div>
+    </section>
+
+    <!-- The final quiz: one try, an explanation after every answer -->
+    <section class="screen" id="quiz" hidden>
+      <h2>Slutprovet <span class="count" id="q-count"></span></h2>
+      <div class="play">
+        <p class="question" id="q-text"></p>
+        <div class="choices" id="q-choices"></div>
+        <p class="feedback" id="q-fb" aria-live="assertive"></p>
+        <button class="primary next" id="q-next" type="button" hidden>Nästa fråga</button>
+      </div>
+      <div class="result" id="quiz-res"></div>
+    </section>
+
+    <!-- Teacher info -->
+    <section class="screen" id="info" hidden>
+      <h2>För läraren</h2>
+      <div class="card">
+        <h3>Vad appen tränar (Lgr22, biologi 7–9)</h3>
+        <ul class="ids">
+          <li><b>BI.7-9.1.1</b> – Livets uppkomst, utveckling och mångfald samt evolutionens mekanismer. Arvsmassans egenskaper och förhållandet mellan arv och miljö.</li>
+          <li><b>BI.7-9.3.1</b> – Fältstudier och experiment med såväl analoga som digitala verktyg. Formulering av undersökningsbara frågor, planering, utförande, värdering av resultat samt dokumentation med bilder, tabeller, diagram och rapporter.</li>
+          <li><b>BI.7-9.3.2</b> – Sambandet mellan biologiska undersökningar och utvecklingen av begrepp och förklaringsmodeller. De biologiska förklaringsmodellernas historiska framväxt, användbarhet och föränderlighet.</li>
+        </ul>
+        <h3>Så kan du använda den på en lektion</h3>
+        <ol class="ids">
+          <li>Starta med Urvalet på storbild: utforska modellen med reglagen tillsammans, låt sedan klassen gissa först, en elev är fågeln, kör generationerna – prata om varför gissningen höll eller inte.</li>
+          <li>Eleverna går igenom Arv eller miljö?, Nya arter, Tidslinjen och Bevisen i par, 3–5 minuter per station.</li>
+          <li>Avsluta med Slutprovet och lyft frågorna om missuppfattningar (giraffens hals, "vi kommer från schimpansen"). Varje resultat har en fråga till klassen att diskutera.</li>
+        </ol>
+        <p>En station räknas som <b>klar</b> när eleven har minst 80&nbsp;% rätt på första försöket i en omgång (4 av 5, 5 av 6, 7 av 8). Fel svar kommer tillbaka i slutet av omgången utan att räknas igen. Efter ett fel förklaras just det misstaget.</p>
+        <p class="fine">Simuleringen är en förenklad modell av björkmätaren och visar inte riktiga mätdata. Åren på tidslinjen är avrundade och bygger på dagens forskning; de äldsta spåren av liv är omdiskuterade.</p>
+      </div>
+    </section>
+  </main>
+  <script src="core.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
